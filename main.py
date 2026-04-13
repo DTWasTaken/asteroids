@@ -5,25 +5,46 @@ from logger import log_state
 from player import Player
 
 def main():
+    # pygame initialization
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     clock = pygame.time.Clock()
     dt = 0
+
+    # Create pygame groups
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
+    # Assign classes to groups
+    Player.containers = (updatable, drawable)
+
+    # Create objects
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
-    print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
-    print(f"Screen width: {SCREEN_WIDTH}")
-    print(f"Screen height: {SCREEN_HEIGHT}")
 
     while True:
+        # log
         log_state()
+
+        # catch game quit event
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
+
+        # fill screen background with black
         screen.fill("black")
-        player.update(dt)
-        player.draw(screen)
+
+        # update updatables
+        updatable.update(dt)
+
+        # draw drawables
+        for item in drawable:
+            item.draw(screen)
+
+        # forget what this does
         pygame.display.flip()
+
+        # tick the clock
         dt = clock.tick(60) / 1000
 
 
